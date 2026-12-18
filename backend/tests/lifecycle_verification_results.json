@@ -1,0 +1,182 @@
+[
+  {
+    "stage": "A",
+    "name": "Student Registration",
+    "role": "STUDENT",
+    "uiAction": "Submit registration form at /register/student",
+    "apiEndpoint": "POST /api/auth/register/student",
+    "mongoModel": "User, StudentProfile",
+    "result": "User (STUDENT) and StudentProfile (PRN: 202401089686) created in MongoDB",
+    "status": "PASS"
+  },
+  {
+    "stage": "B",
+    "name": "Portfolio Completion & Resume Creation",
+    "role": "STUDENT",
+    "uiAction": "Enter 10th/12th marks, SGPA ledger, skills, projects, and create resume",
+    "apiEndpoint": "PATCH /api/students/me, PUT /api/students/me/academics, POST /api/resumes",
+    "mongoModel": "StudentProfile, ResumeVersion",
+    "result": "Authoritative CGPA: 8.7809 (10th: 92.4%, 12th: 89.6%), Resume: \"Backend & Cloud Systems Resume\"",
+    "status": "PASS"
+  },
+  {
+    "stage": "C",
+    "name": "Company Registration",
+    "role": "COMPANY_RECRUITER",
+    "uiAction": "Corporate partner submits registration at /register/company",
+    "apiEndpoint": "POST /api/companies/register",
+    "mongoModel": "Company, User",
+    "result": "Company \"Apex Cloud Systems 1795462188686\" registered with verificationStatus: \"PENDING\"",
+    "status": "PASS"
+  },
+  {
+    "stage": "D",
+    "name": "CRPC Company Approval",
+    "role": "CRPC_COORDINATOR",
+    "uiAction": "CRPC Coordinator approves company in Companies Directory",
+    "apiEndpoint": "PATCH /api/companies/:id/status",
+    "mongoModel": "Company",
+    "result": "Company verified; recruiter recruiter.apex.1795462188686@apexcloud.example.io authenticated via Company Gateway",
+    "status": "PASS"
+  },
+  {
+    "stage": "E",
+    "name": "Company Creates Placement Drive",
+    "role": "COMPANY_RECRUITER",
+    "uiAction": "Recruiter creates new recruitment drive with role, CTC ₹22.5 LPA, and criteria",
+    "apiEndpoint": "POST /api/drives",
+    "mongoModel": "PlacementDrive",
+    "result": "Drive \"Distributed Systems Engineer 1795462188686\" created in DRAFT status with cutoff CGPA: 8",
+    "status": "PASS"
+  },
+  {
+    "stage": "F",
+    "name": "CRPC Publishes Placement Drive",
+    "role": "CRPC_COORDINATOR",
+    "uiAction": "CRPC Officer reviews and publishes placement drive to student portal",
+    "apiEndpoint": "POST /api/drives/:id/publish",
+    "mongoModel": "PlacementDrive, Notification",
+    "result": "Drive status changed to PUBLISHED; Broadcast notification queued for all eligible students",
+    "status": "PASS"
+  },
+  {
+    "stage": "G",
+    "name": "Student Applies (0 -> 1 -> 2 -> 3 -> 4 Progression)",
+    "role": "STUDENT",
+    "uiAction": "Student applies sequentially to 4 placement drives; verifies card counts",
+    "apiEndpoint": "POST /api/applications",
+    "mongoModel": "Application",
+    "result": "Verified 0->1->2->3->4 incremental pipeline count; duplicate blocked with HTTP 409",
+    "status": "PASS"
+  },
+  {
+    "stage": "H",
+    "name": "CRPC Views Application & Candidate Snapshot",
+    "role": "CRPC_COORDINATOR",
+    "uiAction": "CRPC Officer reviews student profile and applications in Candidate Pipeline",
+    "apiEndpoint": "GET /api/applications, GET /api/students",
+    "mongoModel": "Application, StudentProfile",
+    "result": "Student Devendra Deshmukh visible with CGPA 8.7809; Application ID: 6b04942e4d08bdc400034cc3",
+    "status": "PASS"
+  },
+  {
+    "stage": "I",
+    "name": "Department Coordinator Views Student (Read-Only)",
+    "role": "DEPARTMENT_COORDINATOR",
+    "uiAction": "Department Coordinator verifies CSE students; mutation blocked with HTTP 403",
+    "apiEndpoint": "GET /api/students, PATCH /api/drives/:id/status",
+    "mongoModel": "StudentProfile",
+    "result": "Student visible in CSE roster; write attempt rejected with HTTP 403 Forbidden",
+    "status": "PASS"
+  },
+  {
+    "stage": "J",
+    "name": "Company Shortlists Candidate",
+    "role": "COMPANY_RECRUITER",
+    "uiAction": "Company recruiter shortlists candidate based on portfolio and resume",
+    "apiEndpoint": "POST /api/applications/:id/shortlist",
+    "mongoModel": "Application, Notification",
+    "result": "Application stage updated to \"SHORTLISTED\"; Candidate notified",
+    "status": "PASS"
+  },
+  {
+    "stage": "K",
+    "name": "Company Requests Interview Round",
+    "role": "COMPANY_RECRUITER",
+    "uiAction": "Recruiter requests interview coordination with CRPC",
+    "apiEndpoint": "PATCH /api/applications/:id/stage",
+    "mongoModel": "Application",
+    "result": "Recruiter audit note recorded on application; interview scheduling initiated",
+    "status": "PASS"
+  },
+  {
+    "stage": "L",
+    "name": "CRPC Schedules Interview",
+    "role": "CRPC_COORDINATOR",
+    "uiAction": "CRPC Coordinator schedules interview slot and assigns panel",
+    "apiEndpoint": "POST /api/interviews",
+    "mongoModel": "Interview, Notification",
+    "result": "Interview \"System Architecture & Concurrency Round\" confirmed for 2026-12-29 11:00 AM",
+    "status": "PASS"
+  },
+  {
+    "stage": "M",
+    "name": "Company Selects Candidate",
+    "role": "COMPANY_RECRUITER",
+    "uiAction": "Recruiter marks student as SELECTED following interview completion",
+    "apiEndpoint": "POST /api/applications/:id/select",
+    "mongoModel": "Application",
+    "result": "Application stage updated to \"SELECTED\"",
+    "status": "PASS"
+  },
+  {
+    "stage": "N",
+    "name": "Company Issues Offer",
+    "role": "COMPANY_RECRUITER",
+    "uiAction": "Company Recruiter creates and issues formal employment offer",
+    "apiEndpoint": "POST /api/offers",
+    "mongoModel": "Offer, Notification",
+    "result": "Offer created for ₹22.5 LPA (Distributed Systems Engineer) in status: \"ISSUED\"",
+    "status": "PASS"
+  },
+  {
+    "stage": "O",
+    "name": "Student Receives & Accepts Offer",
+    "role": "STUDENT",
+    "uiAction": "Student reviews offer terms in /student/offers and clicks Accept Offer",
+    "apiEndpoint": "POST /api/offers/:id/accept",
+    "mongoModel": "Offer, Application",
+    "result": "Offer status updated to \"ACCEPTED\"",
+    "status": "PASS"
+  },
+  {
+    "stage": "P",
+    "name": "CRPC Confirms Placement",
+    "role": "CRPC_COORDINATOR",
+    "uiAction": "CRPC Officer confirms placement in Placement Coordination dashboard",
+    "apiEndpoint": "POST /api/offers/:id/confirm",
+    "mongoModel": "PlacementRecord, StudentProfile",
+    "result": "Institutional PlacementRecord created; Student placementStatus set to \"PLACED\"",
+    "status": "PASS"
+  },
+  {
+    "stage": "Q",
+    "name": "Placement Statistics Updated",
+    "role": "CRPC_COORDINATOR",
+    "uiAction": "Verify institution and department placement counts",
+    "apiEndpoint": "GET /api/reports/overview",
+    "mongoModel": "Aggregated Collections",
+    "result": "Total Placed Students: 3; Confirmed: 4; Placement Rate: 13%",
+    "status": "PASS"
+  },
+  {
+    "stage": "R",
+    "name": "Data Isolation & RBAC Security Verification",
+    "role": "ALL_ROLES",
+    "uiAction": "Authenticate as independent student; verify zero data leakage and 403 blocks",
+    "apiEndpoint": "GET /api/applications, GET /api/offers, GET /api/resumes/:id/download",
+    "mongoModel": "All Collections",
+    "result": "Independent student isolated: 0 applications, 0 offers; cross-student resume download blocked with HTTP 403",
+    "status": "PASS"
+  }
+]

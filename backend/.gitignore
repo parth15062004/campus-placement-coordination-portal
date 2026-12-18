@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+storage/profile-photos/*
+!storage/profile-photos/.gitkeep
+storage/resumes/*
+!storage/resumes/.gitkeep

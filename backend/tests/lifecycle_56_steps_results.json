@@ -1,0 +1,506 @@
+[
+  {
+    "stepNum": 1,
+    "role": "STUDENT",
+    "action": "Register synthetic Student A at /register/student",
+    "endpoint": "POST /api/auth/register/student",
+    "expectedMutation": "users and student_profiles created in MongoDB",
+    "actualResult": "User ID: 6b04aa93594b26bf0cbba10b, PRN: 202467922931",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 2,
+    "role": "STUDENT",
+    "action": "Log in as Student A via Student Gateway",
+    "endpoint": "POST /api/auth/login",
+    "expectedMutation": "Session established, JWT issued",
+    "actualResult": "Authenticated as Devendra Deshmukh 1795467922931",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 3,
+    "role": "STUDENT",
+    "action": "Complete personal and contact portfolio information",
+    "endpoint": "PATCH /api/students/me",
+    "expectedMutation": "student_profiles personal info updated",
+    "actualResult": "City: Pune, Category: General",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 4,
+    "role": "STUDENT",
+    "action": "Enter 10th and 12th marks in Academic History",
+    "endpoint": "PATCH /api/students/me/academics",
+    "expectedMutation": "10th & 12th persisted in student_profiles",
+    "actualResult": "10th: 91.8%, 12th: 88.6%",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 5,
+    "role": "STUDENT",
+    "action": "Enter Semesters 1-6 SGPA and verify authoritative CGPA",
+    "endpoint": "PUT /api/students/me/academics",
+    "expectedMutation": "CGPA calculated and saved credit-weighted",
+    "actualResult": "Authoritative CGPA: 8.81",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 6,
+    "role": "STUDENT",
+    "action": "Add technical skills in Skills & Projects tab",
+    "endpoint": "PATCH /api/students/me",
+    "expectedMutation": "skills array saved in student_profiles",
+    "actualResult": "6 skills registered",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 7,
+    "role": "STUDENT",
+    "action": "Add engineering projects in portfolio",
+    "endpoint": "PATCH /api/students/me",
+    "expectedMutation": "projects array saved in student_profiles",
+    "actualResult": "Raft Consensus Engine added",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 8,
+    "role": "STUDENT",
+    "action": "Add competitive coding profiles",
+    "endpoint": "PATCH /api/students/me",
+    "expectedMutation": "codingProfiles array saved in student_profiles",
+    "actualResult": "LeetCode & GitHub profiles registered",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 9,
+    "role": "STUDENT",
+    "action": "Upload profile photo via Multer & Sharp",
+    "endpoint": "POST /api/students/me/photo",
+    "expectedMutation": "photoUrl saved in student_profiles",
+    "actualResult": "Photo Key: synthetic_avatar_key.webp",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 10,
+    "role": "STUDENT",
+    "action": "Generate named resume version",
+    "endpoint": "POST /api/resumes",
+    "expectedMutation": "resume_versions record created in MongoDB",
+    "actualResult": "Resume ID: 6b04aa93594b26bf0cbba12b",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 11,
+    "role": "STUDENT",
+    "action": "Download generated resume PDF",
+    "endpoint": "GET /api/resumes/6b04aa93594b26bf0cbba12b/download",
+    "expectedMutation": "PDF stream served with 200 OK",
+    "actualResult": "PDF Content-Type verified",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 12,
+    "role": "COMPANY",
+    "action": "Register synthetic Company A",
+    "endpoint": "POST /api/companies/register",
+    "expectedMutation": "companies created with PENDING verificationStatus",
+    "actualResult": "Company ID: 6b04aa94594b26bf0cbba130",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 13,
+    "role": "CRPC",
+    "action": "Log in as CRPC Coordinator",
+    "endpoint": "POST /api/auth/login",
+    "expectedMutation": "CRPC session active",
+    "actualResult": "Officer session verified",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 14,
+    "role": "CRPC",
+    "action": "Approve Company A partnership and activate recruiter credentials",
+    "endpoint": "POST /api/companies/6b04aa94594b26bf0cbba130/approve",
+    "expectedMutation": "companies.verificationStatus updated to VERIFIED, recruiter user activated",
+    "actualResult": "Company verified, Recruiter: recruiter.apex.1795467922931@apexcloud.example.io",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 15,
+    "role": "COMPANY",
+    "action": "Log in as Company A Recruiter via Company Gateway",
+    "endpoint": "POST /api/auth/login",
+    "expectedMutation": "Recruiter session active with Company A association",
+    "actualResult": "Recruiter authenticated (recruiter.apex.1795467922931@apexcloud.example.io)",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 16,
+    "role": "COMPANY",
+    "action": "Create Placement Drive A",
+    "endpoint": "POST /api/drives",
+    "expectedMutation": "placement_drives created in DRAFT status",
+    "actualResult": "Drive ID: 6b04aa94594b26bf0cbba13f",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 17,
+    "role": "CRPC",
+    "action": "Verify CRPC session for drive review",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "CRPC authenticated",
+    "actualResult": "CRPC active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 18,
+    "role": "CRPC",
+    "action": "Publish Placement Drive A to student portal",
+    "endpoint": "POST /api/drives/6b04aa94594b26bf0cbba13f/publish",
+    "expectedMutation": "placement_drives.status set to PUBLISHED",
+    "actualResult": "Drive published",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 19,
+    "role": "STUDENT",
+    "action": "Log in as Student A to browse opportunities",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Student A session confirmed",
+    "actualResult": "Student A active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 20,
+    "role": "STUDENT",
+    "action": "Confirm Drive A is visible in Placement Opportunities",
+    "endpoint": "GET /api/drives",
+    "expectedMutation": "Published drive listed in response array",
+    "actualResult": "Drive found: Distributed Systems Engineer 1795467922931",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 21,
+    "role": "STUDENT",
+    "action": "Audit criteria eligibility (CGPA >= 8.0, 0 Backlogs)",
+    "endpoint": "Frontend & API criteria evaluation",
+    "expectedMutation": "Eligibility confirmed: CGPA 8.78 >= 8.0",
+    "actualResult": "Eligibility verified: TRUE",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 22,
+    "role": "STUDENT",
+    "action": "Submit application snapshot for Drive A",
+    "endpoint": "POST /api/applications",
+    "expectedMutation": "applications record created with snapshot",
+    "actualResult": "Application ID: 6b04aa94594b26bf0cbba152",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 23,
+    "role": "STUDENT",
+    "action": "Verify application in My Applications list",
+    "endpoint": "GET /api/applications",
+    "expectedMutation": "Application present in student applications array",
+    "actualResult": "Current Stage: APPLIED",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 24,
+    "role": "STUDENT",
+    "action": "Verify sidebar badge and dashboard pipeline counters",
+    "endpoint": "GET /api/applications & /api/students/me",
+    "expectedMutation": "Counters synchronized (1 application)",
+    "actualResult": "Count: 1",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 25,
+    "role": "CRPC",
+    "action": "Access CRPC Coordinator Portal",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "CRPC session active",
+    "actualResult": "CRPC active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 26,
+    "role": "CRPC",
+    "action": "Verify Student A in institutional Student Directory",
+    "endpoint": "GET /api/students",
+    "expectedMutation": "Student A visible with CGPA and SEEKING status",
+    "actualResult": "PRN: 202467922931",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 27,
+    "role": "CRPC",
+    "action": "Verify application in Applications Pipeline coordination",
+    "endpoint": "GET /api/applications",
+    "expectedMutation": "Application record listed in master pipeline",
+    "actualResult": "Stage: APPLIED",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 28,
+    "role": "DEPT_COORD",
+    "action": "Log in as CSE Department Coordinator",
+    "endpoint": "POST /api/auth/login",
+    "expectedMutation": "Dept Coord session active",
+    "actualResult": "Dept Coord authenticated",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 29,
+    "role": "DEPT_COORD",
+    "action": "Verify Student A appears in Assigned Students directory",
+    "endpoint": "GET /api/students",
+    "expectedMutation": "Student A visible in CSE roster strictly read-only",
+    "actualResult": "Found candidate Devendra Deshmukh 1795467922931",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 30,
+    "role": "COMPANY",
+    "action": "Access Company Recruiter workspace",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Recruiter session active",
+    "actualResult": "Recruiter active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 31,
+    "role": "COMPANY",
+    "action": "Verify candidate in Candidate Pipeline",
+    "endpoint": "GET /api/applications",
+    "expectedMutation": "Applicant visible with submitted resume",
+    "actualResult": "Candidate: Devendra Deshmukh 1795467922931",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 32,
+    "role": "COMPANY",
+    "action": "Shortlist Student A for technical interview",
+    "endpoint": "POST /api/applications/6b04aa94594b26bf0cbba152/shortlist",
+    "expectedMutation": "applications.currentStage set to SHORTLISTED",
+    "actualResult": "Stage updated",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 33,
+    "role": "STUDENT",
+    "action": "Log in as Student A to check application status",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Student A session confirmed",
+    "actualResult": "Student A active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 34,
+    "role": "STUDENT",
+    "action": "Verify SHORTLISTED badge in My Applications",
+    "endpoint": "GET /api/applications",
+    "expectedMutation": "Stage rendered as SHORTLISTED in UI",
+    "actualResult": "Verified: SHORTLISTED",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 35,
+    "role": "COMPANY",
+    "action": "Access Recruiter portal for interview coordination",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Recruiter session active",
+    "actualResult": "Recruiter active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 36,
+    "role": "COMPANY",
+    "action": "Request interview scheduling with CRPC cell",
+    "endpoint": "PATCH /api/applications/6b04aa94594b26bf0cbba152/stage",
+    "expectedMutation": "Recruiter scheduling request audit note saved",
+    "actualResult": "Interview request queued",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 37,
+    "role": "CRPC",
+    "action": "Log in as CRPC to schedule interview slot",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "CRPC session active",
+    "actualResult": "CRPC active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 38,
+    "role": "CRPC",
+    "action": "Schedule interview slot and panel assignment",
+    "endpoint": "POST /api/interviews",
+    "expectedMutation": "interviews record created in MongoDB",
+    "actualResult": "Interview ID: 6b04aa95594b26bf0cbba179",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 39,
+    "role": "STUDENT",
+    "action": "Log in as Student A to view interview schedule",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Student A session confirmed",
+    "actualResult": "Student A active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 40,
+    "role": "STUDENT",
+    "action": "Verify interview details in Interview Schedules",
+    "endpoint": "GET /api/interviews",
+    "expectedMutation": "Interview details visible with safe venue/mode",
+    "actualResult": "Slot: 2027-01-18 10:00 AM",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 41,
+    "role": "COMPANY",
+    "action": "Log in as Company Recruiter following interview completion",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Recruiter session active",
+    "actualResult": "Recruiter active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 42,
+    "role": "COMPANY",
+    "action": "Select Student A following interview clearance",
+    "endpoint": "POST /api/applications/6b04aa94594b26bf0cbba152/select",
+    "expectedMutation": "applications.currentStage updated to SELECTED",
+    "actualResult": "Stage: SELECTED",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 43,
+    "role": "COMPANY",
+    "action": "Issue formal employment offer of ₹22.5 LPA",
+    "endpoint": "POST /api/offers",
+    "expectedMutation": "offers record created in ISSUED status",
+    "actualResult": "Offer ID: 6b04aa95594b26bf0cbba18a",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 44,
+    "role": "STUDENT",
+    "action": "Log in as Student A to review received offer",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Student A session active",
+    "actualResult": "Student A active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 45,
+    "role": "STUDENT",
+    "action": "Verify offer package breakdown and terms",
+    "endpoint": "GET /api/offers",
+    "expectedMutation": "Offer card rendered with Accept & Decline buttons",
+    "actualResult": "Package: ₹22.5 LPA",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 46,
+    "role": "STUDENT",
+    "action": "Accept formal offer in portal",
+    "endpoint": "POST /api/offers/6b04aa95594b26bf0cbba18a/accept",
+    "expectedMutation": "offers.status updated to ACCEPTED",
+    "actualResult": "Offer Accepted",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 47,
+    "role": "CRPC",
+    "action": "Access CRPC Placement Confirmation ledger",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "CRPC session active",
+    "actualResult": "CRPC active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 48,
+    "role": "CRPC",
+    "action": "Confirm accepted placement in Offers & Placements",
+    "endpoint": "POST /api/offers/6b04aa95594b26bf0cbba18a/confirm",
+    "expectedMutation": "placement_records created; offer status CONFIRMED",
+    "actualResult": "Placement confirmed",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 49,
+    "role": "STUDENT",
+    "action": "Verify placementStatus set to PLACED in database",
+    "endpoint": "MongoDB StudentProfile query",
+    "expectedMutation": "student_profiles.placementStatus == PLACED",
+    "actualResult": "Status: PLACED",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 50,
+    "role": "CRPC",
+    "action": "Verify institutional placement statistics update",
+    "endpoint": "GET /api/reports/overview",
+    "expectedMutation": "Institutional placed count incremented",
+    "actualResult": "Unique Placed: 4, Offers Accepted: 4",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 51,
+    "role": "DEPT_COORD",
+    "action": "Log in as Department Coordinator to audit placement",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Dept Coord session active",
+    "actualResult": "Dept Coord active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 52,
+    "role": "DEPT_COORD",
+    "action": "Verify department placement ledger statistics",
+    "endpoint": "GET /api/reports/overview",
+    "expectedMutation": "Department-scoped reports reflect placed candidate",
+    "actualResult": "Dept Unique Placed: 3",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 53,
+    "role": "COMPANY",
+    "action": "Access Recruiter Offers page",
+    "endpoint": "GET /api/auth/me",
+    "expectedMutation": "Recruiter session active",
+    "actualResult": "Recruiter active",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 54,
+    "role": "COMPANY",
+    "action": "Verify candidate hiring outcome in Recruiter portal",
+    "endpoint": "GET /api/offers",
+    "expectedMutation": "Offer displayed as ACCEPTED / Confirmed",
+    "actualResult": "Hiring status: ACCEPTED",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 55,
+    "role": "ALL_ROLES",
+    "action": "Hard refresh across all portals and verify session recovery",
+    "endpoint": "Multiple GET requests",
+    "expectedMutation": "All portal states persist cleanly from MongoDB",
+    "actualResult": "Sessions recovered",
+    "status": "PASS"
+  },
+  {
+    "stepNum": 56,
+    "role": "DB_AUDIT",
+    "action": "Direct MongoDB assertions on all 5 affected collections",
+    "endpoint": "Mongoose model queries",
+    "expectedMutation": "Zero data anomalies across users, profiles, apps, offers, placements",
+    "actualResult": "All 5 collections verified intact",
+    "status": "PASS"
+  }
+]
